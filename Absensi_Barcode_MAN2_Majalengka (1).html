@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Absensi Barcode | MAN 2 Majalengka</title>
+<style>
+:root{--navy:#142653;--blue:#315fce;--blue2:#527cf0;--bg:#f3f6fc;--ink:#202c49;--muted:#8490a8;--line:#e8edf6;--green:#16a477;--orange:#e59b35;--red:#d95d6a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(115deg,#142653,#315fce 70%,#6388f3);color:#fff;padding:22px 4%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;box-shadow:0 8px 25px #1d39752b}
+.brand{display:flex;align-items:center;gap:13px}.logo{width:52px;height:52px;background:#fff;color:#315fce;border-radius:15px;display:grid;place-items:center;font-weight:900;font-size:19px;box-shadow:0 6px 16px #10234d44}.brand h1{font-size:20px;margin:0 0 5px;letter-spacing:.4px}.brand p{margin:0;color:#dce6ff;font-size:11px;letter-spacing:1.5px}.head-right{text-align:right;font-size:12px;color:#e2eaff;line-height:1.8}
+.wrap{max-width:1450px;margin:auto;padding:25px 3%}.hero{display:flex;justify-content:space-between;align-items:center;gap:20px;background:#fff;border:1px solid var(--line);padding:22px 25px;border-radius:18px;margin-bottom:20px;box-shadow:0 5px 20px #19346a08}.hero h2{margin:0 0 7px;font-size:21px}.hero p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}.hero-tag{background:#eaf0ff;color:#315fce;padding:10px 14px;border-radius:12px;font-size:11px;font-weight:800;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:13px;margin-bottom:20px}.stat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:0 4px 15px #19346a08}.stat label{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.5px}.stat strong{display:block;font-size:27px;margin:8px 0 4px}.stat small{font-size:10px;color:#a1aabd}.blue{color:var(--blue)}.green{color:var(--green)}.orange{color:var(--orange)}.red{color:var(--red)}
+.layout{display:grid;grid-template-columns:minmax(300px,.85fr) minmax(500px,1.55fr);gap:18px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:21px;box-shadow:0 5px 20px #19346a08}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.panel h3{font-size:16px;margin:0}.hint{font-size:10px;color:var(--muted);margin-top:5px}
+.scan-area{background:#101c39;border-radius:15px;padding:17px;color:#fff;text-align:center;overflow:hidden}.scan-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-bottom:12px}.live{color:#75e0b5;font-weight:800}.camera-box{position:relative;min-height:210px;border:1px solid #ffffff25;border-radius:12px;background:linear-gradient(135deg,#1a2c55,#263e73);display:grid;place-items:center;overflow:hidden}.camera-box video{width:100%;max-height:260px;object-fit:cover;display:none}.scan-frame{position:absolute;width:190px;height:125px;border:2px solid #72e6bd;border-radius:12px;box-shadow:0 0 0 999px #07132955;pointer-events:none}.scan-frame:after{content:"";position:absolute;left:8px;right:8px;top:50%;height:2px;background:#72e6bd;box-shadow:0 0 12px #72e6bd;animation:beam 2s infinite}@keyframes beam{0%,100%{transform:translateY(-48px)}50%{transform:translateY(48px)}}.scan-placeholder{font-size:12px;color:#c3d0ee;line-height:1.8;padding:20px}.scan-controls{display:flex;gap:8px;margin-top:12px}.btn{border:0;border-radius:9px;padding:11px 13px;font-weight:800;font-size:11px;cursor:pointer}.btn-primary{background:var(--blue);color:white}.btn-light{background:#eaf0ff;color:#315fce}.btn-danger{background:#fff0f1;color:#ce5260}.scan-controls .btn{flex:1}.scan-status{font-size:11px;color:#b9c9e9;margin:12px 0 0;min-height:16px}
+.manual{margin-top:18px}.manual label,.field label{display:block;font-size:11px;font-weight:800;color:#59647d;margin:12px 0 7px}.input-row{display:flex;gap:7px}.input-row input{flex:1;min-width:0}input,select{width:100%;padding:11px 12px;border:1px solid #e1e7f1;border-radius:9px;background:#fbfcff;font-size:12px;outline:none;color:var(--ink)}input:focus,select:focus{border-color:#7390ed;box-shadow:0 0 0 3px #527cf018}.note{font-size:10px;color:#99a2b5;line-height:1.6;margin-top:9px}.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:13px}.tools input{flex:1;min-width:150px}.tools select{width:auto;min-width:125px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:680px}th{text-align:left;background:#f6f8fc;color:#8a95aa;font-size:9px;letter-spacing:.7px;padding:12px 10px}td{border-bottom:1px solid #edf0f6;padding:12px 10px;font-size:11px;color:#56617a}.student{font-weight:800;color:#263452}.sub{display:block;font-size:9px;color:#9aa4b8;margin-top:3px}.pill{display:inline-block;border-radius:20px;padding:5px 9px;font-size:9px;font-weight:800}.Hadir{background:#e3f8ef;color:#159568}.Izin{background:#fff4df;color:#c48a2e}.Sakit{background:#eaf0ff;color:#4b6ecb}.Alpa{background:#ffedef;color:#d15360}.empty{text-align:center;padding:35px;color:#9ba5b8}.bottom-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}.bottom-actions small{font-size:10px;color:#9aa4b8}.import-box{border-top:1px solid var(--line);margin-top:18px;padding-top:15px}.import-box p{font-size:10px;color:var(--muted);line-height:1.6;margin:7px 0}.file-label{display:inline-block;background:#eef2ff;color:#365ec5;padding:10px 12px;border-radius:8px;font-size:10px;font-weight:800;cursor:pointer}.file-label input{display:none}footer{text-align:center;padding:24px;color:#9ba5b8;font-size:10px}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(3,1fr)}.layout{grid-template-columns:1fr}}@media(max-width:600px){header{padding:17px}.brand h1{font-size:16px}.head-right{text-align:left}.wrap{padding:15px}.hero{padding:18px;align-items:flex-start;flex-direction:column}.stats{grid-template-columns:repeat(2,1fr);gap:9px}.stat{padding:13px}.stat strong{font-size:23px}.panel{padding:15px}.scan-controls{flex-wrap:wrap}.scan-controls .btn{min-width:42%}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">M2</div><div><h1>MAN 2 MAJALENGKA</h1><p>SISTEM ABSENSI SISWA BERBASIS BARCODE</p></div></div>
+ <div class="head-right"><div id="clock">Memuat waktu...</div><b>Tahun Pelajaran 2026/2027</b></div>
+</header>
+<main class="wrap">
+ <section class="hero"><div><h2>Dashboard Absensi Siswa</h2><p>Pemindaian barcode siswa, pencatatan kehadiran harian, dan rekap data dalam satu aplikasi.</p></div><div class="hero-tag">TARGET DATA: 1.500 SISWA</div></section>
+ <section class="stats">
+  <div class="stat"><label>DATA SISWA</label><strong class="blue" id="studentTotal">0</strong><small>Master siswa terdaftar</small></div>
+  <div class="stat"><label>ABSENSI HARI INI</label><strong id="recordTotal">0</strong><small>Catatan tersimpan</small></div>
+  <div class="stat"><label>HADIR</label><strong class="green" id="presentTotal">0</strong><small>Hari ini</small></div>
+  <div class="stat"><label>IZIN / SAKIT</label><strong class="orange" id="excuseTotal">0</strong><small>Hari ini</small></div>
+  <div class="stat"><label>ALPA</label><strong class="red" id="absentTotal">0</strong><small>Hari ini</small></div>
+ </section>
+ <section class="layout">
+  <div class="panel">
+   <div class="panel-head"><div><h3>▣ Scan Barcode Siswa</h3><div class="hint">Arahkan barcode ke kamera perangkat</div></div><span class="pill Hadir">SCAN AKTIF</span></div>
+   <div class="scan-area">
+    <div class="scan-top"><span>PEMINDAI KAMERA</span><span class="live">● SIAP SCAN</span></div>
+    <div class="camera-box">
+     <video id="video" playsinline muted></video>
+     <div class="scan-frame" id="frame" style="display:none"></div>
+     <div class="scan-placeholder" id="placeholder">▦<br>Tekan tombol MULAI KAMERA<br>untuk mengaktifkan pemindai barcode</div>
+    </div>
+    <div class="scan-controls">
+     <button class="btn btn-primary" id="startBtn">▶ MULAI KAMERA</button>
+     <button class="btn btn-light" id="stopBtn">■ BERHENTI</button>
+    </div>
+    <p class="scan-status" id="scanStatus">Kamera belum diaktifkan.</p>
+   </div>
+   <div class="manual">
+    <label for="barcodeInput">Input Barcode Manual / Scanner USB</label>
+    <div class="input-row"><input id="barcodeInput" placeholder="Scan atau ketik kode siswa..." autocomplete="off"><button class="btn btn-primary" id="manualBtn">ABSEN</button></div>
+    <div class="note">Scanner barcode USB biasanya berfungsi seperti keyboard. Scan kode lalu tekan Enter. Sistem memberi jeda 3 detik agar satu barcode tidak tercatat berulang.</div>
+   </div>
+   <div class="field">
+    <label for="statusSelect">Status absensi</label>
+    <select id="statusSelect"><option>Hadir</option><option>Izin</option><option>Sakit</option><option>Alpa</option></select>
+    <label for="modeSelect">Jenis pencatatan</label>
+    <select id="modeSelect"><option value="Masuk">Masuk</option><option value="Pulang">Pulang</option></select>
+   </div>
+   <div class="import-box">
+    <b style="font-size:12px">Import Master 1.500 Siswa</b>
+    <p>Unggah file CSV dengan kolom: <b>barcode,nis,nama,kelas,rombel</b>. Barcode harus unik untuk setiap siswa.</p>
+    <label class="file-label">↑ Pilih File CSV <input type="file" id="csvFile" accept=".csv,text/csv"></label>
+    <button class="btn btn-light" id="sampleBtn" style="margin-left:5px">Unduh Contoh CSV</button>
+    <p id="importStatus">Belum ada file yang diimpor.</p>
+   </div>
+  </div>
+  <div class="panel">
+   <div class="panel-head"><div><h3>▤ Rekap Kehadiran</h3><div class="hint">Daftar hasil scan dan pencatatan siswa</div></div><button class="btn btn-light" id="exportBtn">↓ EXPORT CSV</button></div>
+   <div class="tools">
+    <input id="search" placeholder="Cari nama, NIS, atau barcode...">
+    <select id="classFilter"><option value="">Semua kelas</option><option>X</option><option>XI</option><option>XII</option></select>
+    <input type="date" id="dateFilter">
+   </div>
+   <div class="table-wrap"><table><thead><tr><th>NO</th><th>IDENTITAS SISWA</th><th>KELAS</th><th>JAM</th><th>STATUS</th><th>JENIS</th><th>AKSI</th></tr></thead><tbody id="rows"><tr><td colspan="7" class="empty">Belum ada data absensi.</td></tr></tbody></table></div>
+   <div class="bottom-actions"><small id="showing">Menampilkan 0 data</small><button class="btn btn-danger" id="clearBtn">HAPUS DATA HARI INI</button></div>
+  </div>
+ </section>
+</main>
+<footer>© 2026 MAN 2 MAJALENGKA · Aplikasi Absensi Barcode Siswa</footer>
+<script>
+const STUDENTS_KEY='m2_students_v1', ATT_KEY='m2_attendance_v1';
+let students=JSON.parse(localStorage.getItem(STUDENTS_KEY)||'[]');
+let attendance=JSON.parse(localStorage.getItem(ATT_KEY)||'[]');
+let stream=null, detector=null, scanning=false, lastScan='', lastScanAt=0, busy=false;
+const $=id=>document.getElementById(id);
+const today=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const save=()=>{localStorage.setItem(STUDENTS_KEY,JSON.stringify(students));localStorage.setItem(ATT_KEY,JSON.stringify(attendance));render()};
+function clock(){ $('clock').textContent=new Date().toLocaleString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});}
+setInterval(clock,1000);clock();$('dateFilter').value=today();
+function render(){
+ let daily=attendance.filter(a=>a.date===today());
+ $('studentTotal').textContent=students.length.toLocaleString('id-ID');
+ $('recordTotal').textContent=daily.length.toLocaleString('id-ID');
+ $('presentTotal').textContent=daily.filter(a=>a.status==='Hadir'&&a.mode==='Masuk').length;
+ $('excuseTotal').textContent=daily.filter(a=>['Izin','Sakit'].includes(a.status)&&a.mode==='Masuk').length;
+ $('absentTotal').textContent=daily.filter(a=>a.status==='Alpa'&&a.mode==='Masuk').length;
+ let q=$('search').value.toLowerCase(),cl=$('classFilter').value,dt=$('dateFilter').value;
+ let list=attendance.filter(a=>(!dt||a.date===dt)&&(!cl||a.kelas===cl)&&(!q||[a.nama,a.nis,a.barcode].some(v=>String(v).toLowerCase().includes(q)))).sort((a,b)=>b.timestamp-a.timestamp);
+ $('showing').textContent=`Menampilkan ${list.length} dari ${attendance.length} catatan`;
+ let body=$('rows');body.innerHTML='';
+ if(!list.length){body.innerHTML='<tr><td colspan="7" class="empty">Tidak ada data pada filter ini.</td></tr>';return}
+ list.forEach((a,i)=>{
+  let tr=document.createElement('tr');
+  let vals=[i+1,`${a.nama} · ${a.nis}`,`${a.kelas}-${a.rombel}`,a.time,a.status,a.mode];
+  vals.forEach((v,j)=>{let td=document.createElement('td');if(j===1){td.innerHTML='';let b=document.createElement('span');b.className='student';b.textContent=a.nama;let s=document.createElement('span');s.className='sub';s.textContent=`${a.nis} · ${a.barcode}`;td.append(b,s)}else if(j===4){let s=document.createElement('span');s.className='pill '+a.status;s.textContent=a.status;td.append(s)}else td.textContent=v;tr.append(td)});
+  let td=document.createElement('td'),btn=document.createElement('button');btn.className='btn btn-danger';btn.textContent='Hapus';btn.onclick=()=>deleteRecord(a.id);td.append(btn);tr.append(td);body.append(tr);
+ });
+}
+function addAttendance(code){
+ code=String(code||'').trim();if(!code)return;
+ let now=Date.now();if(busy)return;
+ if(code===lastScan && now-lastScanAt<3000){$('scanStatus').textContent='Barcode sama terdeteksi dalam jeda 3 detik. Tunggu sebentar.';return}
+ lastScan=code;lastScanAt=now;
+ let student=students.find(s=>s.barcode===code||s.nis===code);
+ if(!student){$('scanStatus').textContent='Kode tidak ditemukan. Periksa master data siswa.';beep(false);return}
+ let mode=$('modeSelect').value,date=today();
+ if(attendance.some(a=>a.barcode===student.barcode&&a.date===date&&a.mode===mode)){
+  $('scanStatus').textContent=`${student.nama} sudah tercatat ${mode.toLowerCase()} hari ini.`;beep(false);return;
+ }
+ busy=true;
+ let d=new Date();
+ attendance.push({id:now+'-'+Math.random().toString(16).slice(2),barcode:student.barcode,nis:student.nis,nama:student.nama,kelas:student.kelas,rombel:student.rombel,date,time:d.toLocaleTimeString('id-ID'),status:$('statusSelect').value,mode,timestamp:now});
+ save();$('scanStatus').textContent=`✓ ${student.nama} berhasil dicatat: ${$('statusSelect').value} (${mode}).`;
+ beep(true);$('barcodeInput').value='';
+ setTimeout(()=>{busy=false},3000);
+}
+function beep(ok){try{let c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=ok?880:220;g.gain.value=.06;o.start();o.stop(c.currentTime+.12)}catch(e){}}
+async function startCamera(){
+ if(!('BarcodeDetector'in window)){ $('scanStatus').textContent='Browser belum mendukung pemindai barcode otomatis. Gunakan scanner USB atau input manual.';return}
+ try{
+  detector=new BarcodeDetector({formats:['qr_code','code_128','code_39','ean_13','ean_8','upc_a','upc_e','codabar','itf']});
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});
+  $('video').srcObject=stream;await $('video').play();$('video').style.display='block';$('placeholder').style.display='none';$('frame').style.display='block';scanning=true;$('scanStatus').textContent='Kamera aktif. Arahkan barcode ke kotak pemindai.';scanLoop();
+ }catch(e){$('scanStatus').textContent='Kamera tidak dapat dibuka. Izinkan akses kamera dan gunakan HTTPS atau localhost.'}
+}
+async function scanLoop(){
+ if(!scanning||!detector)return;
+ try{let codes=await detector.detect($('video'));if(codes.length)addAttendance(codes[0].rawValue)}catch(e){}
+ setTimeout(scanLoop,250);
+}
+function stopCamera(){scanning=false;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$('video').srcObject=null;$('video').style.display='none';$('placeholder').style.display='block';$('frame').style.display='none';$('scanStatus').textContent='Kamera dihentikan.'}
+$('startBtn').onclick=startCamera;$('stopBtn').onclick=stopCamera;
+$('manualBtn').onclick=()=>addAttendance($('barcodeInput').value);
+$('barcodeInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addAttendance(e.target.value)}});
+['search','classFilter','dateFilter'].forEach(id=>$(id).addEventListener('input',render));
+function deleteRecord(id){if(confirm('Hapus catatan ini?')){attendance=attendance.filter(a=>a.id!==id);save()}}
+$('clearBtn').onclick=()=>{if(confirm('Hapus semua catatan absensi pada tanggal hari ini?')){attendance=attendance.filter(a=>a.date!==today());save()}};
+$('exportBtn').onclick=()=>{
+ if(!attendance.length){alert('Belum ada data untuk diekspor.');return}
+ let rows=[['Tanggal','Jam','Barcode','NIS','Nama','Kelas','Rombel','Status','Jenis'],...attendance.map(a=>[a.date,a.time,a.barcode,a.nis,a.nama,a.kelas,a.rombel,a.status,a.mode])];
+ let csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
+ download(csv,'rekap_absensi_MAN2_Majalengka.csv','text/csv;charset=utf-8');
+};
+function download(content,name,type){let blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+$('sampleBtn').onclick=()=>download('barcode,nis,nama,kelas,rombel\r\nM2-0001,10001,Ahmad Contoh,X,A\r\nM2-0002,10002,Siti Contoh,X,B','contoh_master_siswa.csv','text/csv');
+$('csvFile').onchange=async e=>{
+ let file=e.target.files[0];if(!file)return;
+ let text=await file.text(),lines=text.replace(/^\uFEFF/,'').split(/\r?\n/).filter(x=>x.trim());
+ let parse=line=>{let out=[],v='',quoted=false;for(let i=0;i<line.length;i++){let c=line[i];if(c==='"'&&line[i+1]==='"'){v+='"';i++}else if(c==='"')quoted=!quoted;else if((c===','||c===';')&&!quoted){out.push(v.trim());v=''}else v+=c}out.push(v.trim());return out};
+ let headers=parse(lines.shift()).map(x=>x.toLowerCase());
+ let idx=k=>headers.indexOf(k);
+ if(['barcode','nis','nama','kelas','rombel'].some(k=>idx(k)<0)){alert('Header CSV wajib: barcode,nis,nama,kelas,rombel');return}
+ let imported=0,seen=new Set(students.map(s=>s.barcode));
+ for(let line of lines){let a=parse(line),s={barcode:a[idx('barcode')],nis:a[idx('nis')],nama:a[idx('nama')],kelas:a[idx('kelas')].toUpperCase(),rombel:a[idx('rombel')].toUpperCase()};
+  if(!s.barcode||!s.nis||!s.nama||!s.kelas||seen.has(s.barcode))continue;
+  students.push(s);seen.add(s.barcode);imported++;
+ }
+ save();$('importStatus').textContent=`Berhasil menambahkan ${imported} siswa. Total master: ${students.length}.`;e.target.value='';
+};
+render();
+</script>
+</body>
+</html>
